@@ -12,17 +12,27 @@ local function missing_binaries()
 	return missing
 end
 
-function M.check()
+function M.check(opts)
+	opts = opts or {}
 	local missing = missing_binaries()
 	if #missing == 0 then
-		return
+		return true
 	end
 
-	error(table.concat({
+	local message = table.concat({
 		"Missing required system dependencies in PATH:",
 		"  - " .. table.concat(missing, "\n  - "),
 		"Install them with your OS package manager before starting Neovim.",
-	}, "\n"))
+	}, "\n")
+
+	if opts.notify then
+		vim.schedule(function()
+			vim.notify(message, vim.log.levels.WARN)
+		end)
+		return false, message
+	end
+
+	error(message)
 end
 
 function M.register_command()

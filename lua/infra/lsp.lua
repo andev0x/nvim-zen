@@ -2,13 +2,6 @@ local M = {}
 
 local spec = require("infra.spec")
 
-local function root_pattern(markers)
-	if not markers or #markers == 0 then
-		return nil
-	end
-	return require("lspconfig.util").root_pattern((table.unpack or unpack)(markers))
-end
-
 local function on_attach(_, bufnr)
 	local map = function(lhs, rhs, desc)
 		vim.keymap.set("n", lhs, rhs, { buffer = bufnr, silent = true, desc = desc })
@@ -27,16 +20,16 @@ local function on_attach(_, bufnr)
 end
 
 function M.setup()
-	local lspconfig = require("lspconfig")
-
 	for _, server in ipairs(spec.lsp_servers) do
-		lspconfig[server.name].setup({
+		vim.lsp.config(server.name, {
 			cmd = server.cmd,
 			filetypes = server.filetypes,
-			root_dir = root_pattern(server.root_markers),
+			root_markers = server.root_markers,
 			on_attach = on_attach,
 			settings = server.settings,
 		})
+
+		vim.lsp.enable(server.name)
 	end
 
 	vim.diagnostic.config({

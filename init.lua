@@ -17,7 +17,9 @@ local mini_path = path_package .. "/pack/deps/start/mini.deps"
 if not vim.uv.fs_stat(mini_path) then
 	error(table.concat({
 		"mini.deps is missing.",
-		"Install it once with:",
+		"Run bootstrap once:",
+		("  %s/scripts/bootstrap.sh"):format(vim.fn.stdpath("config")),
+		"Or install manually with:",
 		(
 			"  git clone --filter=blob:none --branch v0.17.0 https://github.com/echasnovski/mini.deps %s"
 		):format(mini_path),
@@ -27,8 +29,9 @@ end
 vim.cmd.packadd("mini.deps")
 require("mini.deps").setup({ path = { package = path_package } })
 
-require("core.health").check()
-require("core.health").register_command()
+local health = require("core.health")
+health.check({ notify = true })
+health.register_command()
 require("core.options")
 require("core.keymaps")
 require("core.autocmds")

@@ -21,15 +21,15 @@ Deterministic Neovim configuration optimized for low startup overhead, explicit 
   - `gofmt`
   - `terraform`
 
-Install all of the above with your OS package manager.
+Install all of the above with your OS package manager, or run the bootstrap script below.
 
 ## Bootstrap
 
 1. Clone this repository.
-2. Install `mini.deps` at the pinned tag:
+2. Run bootstrap once:
 
 ```bash
-git clone --filter=blob:none --branch v0.17.0 https://github.com/echasnovski/mini.deps ~/.local/share/nvim/site/pack/deps/start/mini.deps
+./scripts/bootstrap.sh
 ```
 
 3. (Optional) Add machine-local overrides:
@@ -43,7 +43,7 @@ cp lua/machine/example.lua lua/machine/local.lua
 ## Operational model
 
 - No plugin manages external binaries.
-- Tooling requirements are validated at startup and fail loudly if missing.
+- Tooling requirements are validated at startup and reported via warning if missing.
 - LSP and formatter definitions are centralized in `lua/infra/spec.lua`.
 - Plugin versions are pinned in `lua/infra/deps.lua`.
 - Treesitter only provides highlight and basic indentation.
