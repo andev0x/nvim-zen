@@ -7,3 +7,8 @@ map("n", "<leader>h", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight", 
 map("n", "<leader>xx", "<cmd>bdelete<cr>", { desc = "Close buffer", silent = true })
 map("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Next buffer", silent = true })
 map("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "Previous buffer", silent = true })
+
+map("n", "<leader>dd", vim.diagnostic.setloclist, { desc = "Diagnostics: location list", silent = true })
+map("n", "<leader>df", function()
+	vim.diagnostic.open_float(nil, { focus = true, scope = "cursor" })
+end, { desc = "Diagnostics: float", silent = true })

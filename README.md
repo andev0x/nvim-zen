@@ -40,6 +40,21 @@ cp lua/machine/example.lua lua/machine/local.lua
 
 4. Start Neovim. Pinned plugins are installed by `mini.deps`.
 
+## Features
+
+- Completion via `nvim-cmp` for LSP, buffer, path, and command line.
+- Diagnostics shown in signs/underline, with float on `CursorHold` and `InsertLeave`.
+- Optional GitHub Copilot integration via `lua/machine/local.lua`.
+
+Enable Copilot locally:
+
+```lua
+-- lua/machine/local.lua
+return {
+  enable_copilot = true,
+}
+```
+
 ## Operational model
 
 - No plugin manages external binaries.
