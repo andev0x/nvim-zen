@@ -1,0 +1,2 @@
+lua/machine/*.lua
+!lua/machine/example.lua
